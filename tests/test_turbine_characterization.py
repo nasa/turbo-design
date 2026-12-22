@@ -61,15 +61,15 @@ def test_eee_hpt_massflow_attribute_is_the_input_echo(example_spool):
 @pytest.mark.slow
 def test_eee_hpt_stator1_per_streamline(example_spool):
     row = example_spool("EEE-HPT/eee_hpt.py")["stator1"]
-    assert row.P0 == pytest.approx([1230685.1033527565] * 5, rel=RTOL)
+    assert row.P0 == pytest.approx([1230687.9499081443] * 5, rel=RTOL)
     assert row.T0 == pytest.approx([1587.0] * 5, rel=RTOL)
     assert row.M == pytest.approx(
         [
-            0.8990650500794771,
-            0.8736662763893313,
-            0.8500893087709246,
-            0.8281297103681706,
-            0.807549006621581,
+            0.8990073835216194,
+            0.8735720037760757,
+            0.8500280567386826,
+            0.8281746163066317,
+            0.8077707126940543,
         ],
         rel=RTOL,
     )
@@ -81,31 +81,31 @@ def test_eee_hpt_rotor1_per_streamline(example_spool):
     row = example_spool("EEE-HPT/eee_hpt.py")["rotor1"]
     assert row.P0 == pytest.approx(
         [
-            577297.9004998863,
-            568371.6156954058,
-            560972.0746986346,
-            554881.9743179418,
-            549985.6928300606,
+            577317.7179814184,
+            568384.4634750666,
+            560993.6210960132,
+            554922.2320298937,
+            550048.4724325447,
         ],
         rel=RTOL,
     )
     assert row.T0 == pytest.approx(
         [
-            1343.777660231714,
-            1338.6877145286628,
-            1334.4269183790007,
-            1330.8946729690774,
-            1328.0399107216124,
+            1343.787665029826,
+            1338.6938686700928,
+            1334.4381881388524,
+            1330.9169745872503,
+            1328.0756080452043,
         ],
         rel=RTOL,
     )
     assert row.M == pytest.approx(
         [
-            0.39117743813276484,
-            0.3761588973495466,
-            0.36374093364603316,
-            0.35369519099784186,
-            0.34570900099550095,
+            0.3911857217679583,
+            0.3761671391266503,
+            0.3637481009424338,
+            0.35370016436663365,
+            0.3457109500282061,
         ],
         rel=RTOL,
     )
@@ -117,21 +117,21 @@ def test_eee_hpt_stator2_per_streamline(example_spool):
     row = example_spool("EEE-HPT/eee_hpt.py")["stator2"]
     assert row.P0 == pytest.approx(
         [
-            563313.461468955,
-            555003.0903159837,
-            548114.1176479898,
-            542444.2341935647,
-            537885.7961283474,
+            563332.3301612234,
+            555015.4702158099,
+            548134.5959609112,
+            542482.1327403539,
+            537944.662555222,
         ],
         rel=RTOL,
     )
     assert row.M == pytest.approx(
         [
-            0.8619107764860644,
-            0.8193884851526166,
-            0.7822737806842567,
-            0.7496367600866443,
-            0.7205197559620639,
+            0.8619348186610566,
+            0.8194110069412075,
+            0.7822965042163051,
+            0.749660998581198,
+            0.7205457928904826,
         ],
         rel=RTOL,
     )
@@ -143,31 +143,31 @@ def test_eee_hpt_rotor2_per_streamline(example_spool):
     row = example_spool("EEE-HPT/eee_hpt.py")["rotor2"]
     assert row.P0 == pytest.approx(
         [
-            270008.0560312047,
-            263679.00861656386,
-            259563.76257965388,
-            257256.5993644746,
-            256566.7659620641,
+            270011.3706755237,
+            263681.4849110173,
+            259565.67582423904,
+            257258.005161861,
+            256567.5800148486,
         ],
         rel=RTOL,
     )
     assert row.T0 == pytest.approx(
         [
-            1135.6337781208392,
-            1128.9786951588076,
-            1124.5173225909516,
-            1121.9083188087027,
-            1120.9882996604204,
+            1135.6367257797012,
+            1128.9805690526046,
+            1124.5190817710475,
+            1121.9104863098112,
+            1120.9909792670323,
         ],
         rel=RTOL,
     )
     assert row.M == pytest.approx(
         [
-            0.4721771422716526,
-            0.4490061806305021,
-            0.4320046568567541,
-            0.4201856361503476,
-            0.41257450730510703,
+            0.47219479260826663,
+            0.44902164192734617,
+            0.4320181488869361,
+            0.4201974117078872,
+            0.41258474696964303,
         ],
         rel=RTOL,
     )
@@ -187,10 +187,10 @@ def test_eee_hpt_slsqp_tripwire(example_spool):
     anything that needs to be exact, prefer the per-row assertions above.
     """
     spool = example_spool("EEE-HPT/eee_hpt.py")["spool"]
-    assert len(spool.convergence_history) == 122
+    assert len(spool.convergence_history) == 104
     last = spool.convergence_history[-1]
-    assert last["massflow_std"] == pytest.approx(0.0010938616316103174, rel=1e-6)
-    assert last["massflow"] == pytest.approx(29.24807564010687, rel=1e-6)
+    assert last["massflow_std"] == pytest.approx(0.0007812794764146159, rel=1e-6)
+    assert last["massflow"] == pytest.approx(29.24956424779755, rel=1e-6)
 
 
 # ---------------------------------------------------------------------------
@@ -221,6 +221,13 @@ def test_radial_turbine_massflow_attribute_is_the_input_echo(example_spool):
     assert spool.massflow == pytest.approx(0.1, rel=RTOL)
 
 
+# --------------------------------------------------------------------------------------
+# RE-BASELINED for normalized arc length in `Passage.get_xr_slice`.
+#
+# The slice positions were multiplied by the wall length although the hub/shroud splines take
+# 0..1, so `row.m` (used by radeq for dVm/dm) was wrong unless a wall was exactly 1 m long.
+# See tests/unit/test_passage_arc_length.py. Only EEE-HPT moved: <= 0.012 % in P0, <= 0.003 %
+# in T0, <= 0.03 % in M, +0.005 % in massflow; SLSQP 122 -> 104 iterations.
 # --------------------------------------------------------------------------------------
 # RE-BASELINED at issue #40 (turbine rotor P0R carried isentropically with T0R).
 #

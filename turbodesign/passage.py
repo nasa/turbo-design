@@ -251,12 +251,13 @@ class Passage:
         ):
             raise ValueError("percent_shroud values must be in [0, 1].")
 
-        # ---- parameterize along hub and shroud (use each surface's own length!)
-        t_hub = np.linspace(percent_hub[0], percent_hub[1], resolution) * self.hub_length
+        # ---- parameterize along hub and shroud. The splines take normalized arc length
+        # (0..1, see __init__), so the percent limits are used directly.
+        t_hub = np.linspace(percent_hub[0], percent_hub[1], resolution)
         if percent_shroud is None:
-            t_shroud = np.linspace(percent_hub[0], percent_hub[1], resolution) * self.shroud_length
+            t_shroud = np.linspace(percent_hub[0], percent_hub[1], resolution)
         else:
-            t_shroud = np.linspace(percent_shroud[0], percent_shroud[1], resolution) * self.shroud_length
+            t_shroud = np.linspace(percent_shroud[0], percent_shroud[1], resolution)
 
         # ---- sample hub & shroud curves (x, r)
         hub_pts = np.column_stack([self.xhub(t_hub), self.rhub(t_hub)])          # (N, 2)
